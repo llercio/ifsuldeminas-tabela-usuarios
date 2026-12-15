@@ -8,6 +8,40 @@ A aplicação segue o padrão **MVC sem framework**: o `index.php` é o
 front controller (roteia por `?c=controlador&m=metodo`), os controllers
 decidem o que fazer, o DAO fala com o banco e as views só renderizam.
 
+> 🌐 **Versão online no ar:** http://ifsuldeminas-tabela-usuarios.infinityfree.io/
+> — hospedada no [InfinityFree](https://infinityfree.com) (PHP + MariaDB).
+
+---
+
+## Como usar
+
+O projeto tem **duas formas de uso**:
+
+### Opção 1 — Usar online (nada para instalar)
+
+1. Acesse **http://ifsuldeminas-tabela-usuarios.infinityfree.io/**
+2. Entre com o usuário de demonstração:
+   - 👤 Usuário: `professor`
+   - 🔑 Senha: `ifsul2026`
+
+Na primeira visita, o InfinityFree exibe uma tela rápida de verificação que
+redireciona sozinha para o sistema.
+
+### Opção 2 — Baixar e rodar localmente
+
+1. **Baixe o projeto:**
+   - `git clone https://github.com/llercio/ifsuldeminas-tabela-usuarios.git`
+   - ou copie a pasta para `htdocs`/`www` do XAMPP/WAMP/Laragon
+2. **Importe o banco:** phpMyAdmin → aba **SQL** → importe o `banco.sql`
+   (ele cria o banco `pratiques_usuarios` e a tabela `usuario` sozinho)
+3. **Ajuste a conexão** em `db/conexao.php`, se o seu MySQL não for
+   `localhost` / `root` / sem senha
+4. **Acesse** `http://localhost/ifsuldeminas-tabela-usuarios/`
+
+Os usuários de teste estão registrados em `banco.sql` (logins `1`, `2`, `3`...).
+As senhas são guardadas com **hash bcrypt** (`password_hash`) — a senha de cada
+registro de teste deve ser consultada com o grupo/equipe do projeto.
+
 ---
 
 ## Funcionalidades
@@ -43,25 +77,6 @@ PHP 8 (extensão `mysqli`) · MariaDB/MySQL · Bootstrap 5 · jQuery · DataTabl
 
 ---
 
-## Instalação
-
-1. **Copie o projeto** para o servidor local (XAMPP/WAMP/Laragon):
-   - `git clone https://github.com/llercio/ifsuldeminas-tabela-usuarios.git`
-   - ou copie a pasta para `htdocs`/`www`
-2. **Importe o banco:** phpMyAdmin → aba **SQL** → importe o `banco.sql`
-   (ele cria o banco `pratiques_usuarios` e a tabela `usuario` sozinho)
-3. **Ajuste a conexão** em `db/conexao.php`, se o seu MySQL não for
-   `localhost` / `root` / sem senha
-4. **Acesse** `http://localhost/ifsuldeminas-tabela-usuarios/`
-
-## Login
-
-Os usuários de teste estão registrados em `banco.sql` (logins `1`, `2`, `3`...).
-As senhas são guardadas com **hash bcrypt** (`password_hash`) — a senha de cada
-registro de teste deve ser consultada com o grupo/equipe do projeto.
-
----
-
 ## Segurança
 
 - **Senha nunca em texto puro:** bcrypt via `password_hash`/`password_verify`
@@ -80,4 +95,8 @@ registro de teste deve ser consultada com o grupo/equipe do projeto.
 - `db/conexao.php` usa credenciais **locais de desenvolvimento**
   (root, sem senha). Em produção, crie um usuário próprio do MySQL.
 - A pasta `uploads/` do repositório contém apenas os arquivos de proteção
-  (`.htaccess` e `index.html`) — as fotos enviadas ficam apenas na sua máquina.
+  (`.htaccess` e `index.html`) — as fotos enviadas ficam apenas na máquina
+  onde o sistema roda.
+- A versão online (`ifsuldeminas-tabela-usuarios.infinityfree.io`) usa o banco
+  `if0_43706497_pratiques` no MySQL do InfinityFree — a conexão de produção
+  fica fora deste repositório.
