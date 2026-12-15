@@ -11,6 +11,7 @@ if (!defined('CONTROLADOR')) {
 <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="assets/vendor/datatables/jquery.dataTables.min.js"></script>
 <script src="assets/vendor/datatables/dataTables.bootstrap5.min.js"></script>
+<script src="assets/js/tema.js"></script>
 <script>
     $(document).ready(function () {
         if ($('#tabela-usuarios').length) {
